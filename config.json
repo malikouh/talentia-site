@@ -1,7 +1,7 @@
 {
   "_aide": "Réglages du site : domaine (ex. talentia-formation.com), url_site (adresse complète du site), formspark_id (identifiant du formulaire Formspark ; vide = Netlify Forms, pour la démo).",
-  "domaine": "",
-  "url_site": "https://mehdikejiou-byte.github.io/talentia-site",
+  "domaine": "talentia-formation.com",
+  "url_site": "https://talentia-formation.com",
   "certificat_pdf": "docs/certificat-qualiopi-talentia-2026-2029.pdf",
   "dates_pages": {
     "engagements": "2026-12",
