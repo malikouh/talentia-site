@@ -8,28 +8,30 @@
     "confidentialite": "2026-12"
   },
   "indicateurs": {
-    "actif": false,
-    "periode": "",
-    "repondants": "",
-    "taux_reponse": "",
-    "methode": "questionnaire en ligne rempli en fin de formation",
-    "mise_a_jour": "",
+    "actif": true,
+    "periode": "décembre 2025 à mars 2026",
+    "repondants": "25 sur 27 participants",
+    "taux_reponse": "93 %",
+    "methode": "questionnaire de satisfaction en ligne",
+    "definition": "Est considéré comme satisfait un participant ayant attribué une note de 4 ou 5 sur 5.",
+    "precision": "Le taux de recommandation et la note moyenne portent sur les 17 répondants des sessions de mars 2026, le questionnaire de décembre 2025 ne comportant pas ces questions.",
+    "mise_a_jour": "décembre 2026",
     "valeurs": [
       {
-        "valeur": "",
-        "libelle": "taux de satisfaction"
+        "valeur": "100 %",
+        "libelle": "de participants satisfaits"
       },
       {
-        "valeur": "",
+        "valeur": "27",
         "libelle": "participants formés"
       },
       {
-        "valeur": "",
-        "libelle": "sessions réalisées"
+        "valeur": "100 %",
+        "libelle": "recommandent nos formations"
       },
       {
-        "valeur": "",
-        "libelle": "taux de recommandation"
+        "valeur": "4,8/5",
+        "libelle": "note moyenne"
       }
     ]
   },

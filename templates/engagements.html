@@ -30,9 +30,9 @@
     <ul class="indicateurs">
       {% for i in ind.valeurs %}<li><strong>{{ i.valeur }}</strong><span>{{ i.libelle }}</span></li>{% endfor %}
     </ul>
-    <p class="note">Résultats déclaratifs, issus des questionnaires remplis par les participants. Période couverte : {{ ind.periode }}. Nombre de répondants : {{ ind.repondants }}, soit un taux de réponse de {{ ind.taux_reponse }}. Méthode de recueil : {{ ind.methode }}. Mise à jour : {{ ind.mise_a_jour }}.</p>
+    <p class="note">Résultats déclaratifs, issus des questionnaires de satisfaction remplis par les participants.{% if ind.definition %} {{ ind.definition }}{% endif %} Période couverte : {{ ind.periode }}. Nombre de répondants : {{ ind.repondants }}, soit un taux de réponse de {{ ind.taux_reponse }}. Méthode de recueil : {{ ind.methode }}.{% if ind.precision %} {{ ind.precision }}{% endif %} Mise à jour : {{ ind.mise_a_jour }}.</p>
     {% else %}
-    <p>L'activité de formation de TALENTIA a démarré en 2026. Le nombre de sessions réalisées ne permet pas encore de calculer des indicateurs significatifs.</p>
+    <p>L'activité de formation de TALENTIA a démarré en décembre 2025. Les premiers indicateurs seront publiés dès qu'un nombre suffisant de sessions aura été réalisé.</p>
     <p>Les indicateurs (taux de satisfaction, nombre de participants formés, nombre de sessions, taux de recommandation) seront publiés sur cette page dès que le nombre de sessions le permettra, et <strong>au plus tard le 30 juin 2027</strong>. Ils seront accompagnés du nombre de répondants, du taux de réponse, de la période couverte et de la méthode de recueil.</p>
     {% endif %}
   </section>
