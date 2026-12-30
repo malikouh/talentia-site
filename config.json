@@ -14,7 +14,7 @@
     "taux_reponse": "93 %",
     "methode": "questionnaire de satisfaction en ligne",
     "definition": "Est considéré comme satisfait un participant ayant attribué une note de 4 ou 5 sur 5.",
-    "precision": "Le taux de recommandation et la note moyenne portent sur les 17 répondants des sessions de mars 2026, le questionnaire de décembre 2025 ne comportant pas ces questions.",
+    "precision": "Le taux de recommandation porte sur les 17 répondants des sessions de mars 2026, le questionnaire de décembre 2025 ne comportant pas cette question.",
     "mise_a_jour": "décembre 2026",
     "valeurs": [
       {
