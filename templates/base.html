@@ -6,6 +6,9 @@
 {% if demo %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <title>{% block titre %}{{ site.nom }}{% endblock %}</title>
 <meta name="description" content="{% block description %}Organisme de formation certifié Qualiopi pour les établissements sociaux et médico-sociaux : formations pour les équipes et l'encadrement, ajustées à vos situations.{% endblock %}">
+<link rel="icon" href="{{ racine }}img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ racine }}img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ racine }}img/apple-touch-icon.png">
 <link rel="preload" href="{{ racine }}fonts/lexend-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ racine }}css/site.css">
 {% block tete %}{% endblock %}
