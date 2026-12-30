@@ -33,7 +33,7 @@
       </div>
       <a href="{{ lien('/sur-mesure/') }}">Sur mesure</a>
       <a href="{{ lien('/qui-sommes-nous/') }}">Qui sommes-nous</a>
-      <a href="{{ lien('/ressources/') }}">Ressources</a>
+      {% if avec_ressources %}<a href="{{ lien('/ressources/') }}">Ressources</a>{% endif %}
       <a class="btn btn-plein btn-mobile" href="{{ lien('/demander-un-devis/') }}">Demander un devis</a>
     </nav>
 
@@ -99,7 +99,7 @@
         <h2>Informations</h2>
         <ul>
           <li><a href="{{ lien('/qui-sommes-nous/') }}">Qui sommes-nous</a></li>
-          <li><a href="{{ lien('/ressources/') }}">Ressources</a></li>
+          {% if avec_ressources %}<li><a href="{{ lien('/ressources/') }}">Ressources</a></li>{% endif %}
           <li><a href="{{ lien('/mentions-legales/') }}">Mentions légales</a></li>
           <li><a href="{{ lien('/confidentialite/') }}">Politique de confidentialité</a></li>
           <li><a href="{{ lien('/conditions-generales/') }}">Conditions générales de vente</a></li>

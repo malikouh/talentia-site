@@ -297,6 +297,8 @@ def charger_articles(par_code, lignes_articles):
         entetes = [str(h).strip() for h in lignes[0]]
         for l in lignes[1:]:
             a = {k: (v if v is not None else "") for k, v in zip(entetes, l)}
+            if str(a.get("statut", "")).strip().lower() == "brouillon":
+                continue
             if str(a.get("publie", "")).strip().lower() == "oui" and a.get("titre"):
                 a["slug"] = a.get("slug") or slug(a["titre"])
                 bruts.append(a)
@@ -304,6 +306,9 @@ def charger_articles(par_code, lignes_articles):
         for fichier in sorted((ROOT / "data" / "articles").glob("*.md")):
             tete, corps = fichier.read_text(encoding="utf-8").split("\n---\n", 1)
             a = dict(l.split(": ", 1) for l in tete.strip().splitlines())
+            # un brouillon n'est pas publie, comme un article du tableau dont publie n'est pas oui
+            if str(a.get("statut", "")).strip().lower() == "brouillon":
+                continue
             a["slug"], a["texte"] = fichier.stem, corps
             bruts.append(a)
     articles = []
@@ -349,7 +354,9 @@ def main():
     env.filters["mois"] = mois
     if CONFIG.get("domaine"):
         (DIST / "CNAME").write_text(CONFIG["domaine"].strip() + "\n", encoding="utf-8")
-    commun = dict(config=CONFIG, champs=champs, nb_formations=len(formations), nb_etabs=len(etabs), nb_metiers=len(metiers), nb_themes=len(themes))
+    articles = charger_articles({f["code"]: f for f in formations}, lignes_articles)
+    commun = dict(config=CONFIG, champs=champs, nb_formations=len(formations), nb_etabs=len(etabs),
+                  nb_metiers=len(metiers), nb_themes=len(themes), avec_ressources=bool(articles))
 
     vedettes = [f for f in formations if str(f.get("mise_en_avant", "")).lower() == "oui"][:4]
     ecrire(env, "accueil.html", "/", vedettes=vedettes, raccourcis=raccourcis(formations, champs, etabs, metiers, themes), **commun)
@@ -422,10 +429,10 @@ def main():
     ecrire(env, "accessibilite_handicap.html", "/accessibilite-handicap/", maj_legal=dates_pages.get("accessibilite_handicap", "2026-12"), **commun)
     ecrire(env, "prevention_violences.html", "/prevention-violences/", maj_legal=dates_pages.get("prevention_violences", "2026-12"), **commun)
     ecrire(env, "merci.html", "/merci/", **commun)
-    articles = charger_articles({f["code"]: f for f in formations}, lignes_articles)
-    ecrire(env, "ressources.html", "/ressources/", articles=articles, **commun)
-    for a in articles:
-        ecrire(env, "article.html", a["url"], a=a, autres=[x for x in articles if x is not a], **commun)
+    if articles:
+        ecrire(env, "ressources.html", "/ressources/", articles=articles, **commun)
+        for a in articles:
+            ecrire(env, "article.html", a["url"], a=a, autres=[x for x in articles if x is not a], **commun)
 
     # Pages pas encore rédigées : page provisoire, pour qu'aucun lien ne soit cassé
     for chemin, titre in PAGES_A_VENIR.items():
