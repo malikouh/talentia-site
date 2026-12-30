@@ -324,6 +324,12 @@ def charger_articles(par_code, lignes_articles):
 
 PAGES_A_VENIR = {}
 
+# Adresses des pages écrites, pour le plan du site (sitemap)
+PAGES_ECRITES = []
+
+# Pages hors plan du site : confirmation d'envoi, pages provisoires
+HORS_SITEMAP = {"/merci/"}
+
 
 # ---------- génération ----------
 def ecrire(env, gabarit, chemin, **ctx):
@@ -342,6 +348,26 @@ def ecrire(env, gabarit, chemin, **ctx):
     sortie.parent.mkdir(parents=True, exist_ok=True)
     html = env.get_template(gabarit).render(site=SITE, chemin=chemin, lien=lien, racine=racine, demo=DEMO, **ctx)
     sortie.write_text(html, encoding="utf-8")
+    PAGES_ECRITES.append(chemin if chemin.startswith("/") else "/" + chemin)
+
+
+def ecrire_sitemap():
+    """Plan du site et robots.txt, à partir des pages réellement publiées.
+    Rien n'est écrit si le domaine n'est pas renseigné dans config.json."""
+    base = CONFIG.get("domaine", "").strip()
+    if not base:
+        return 0
+    racine = "https://" + base
+    adresses = sorted({p for p in PAGES_ECRITES if p not in HORS_SITEMAP and p not in PAGES_A_VENIR})
+    lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for a in adresses:
+        lignes.append("  <url><loc>%s%s</loc></url>" % (racine, a))
+    lignes.append("</urlset>")
+    (DIST / "sitemap.xml").write_text("\n".join(lignes) + "\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % racine, encoding="utf-8")
+    return len(adresses)
 
 
 def main():
@@ -440,6 +466,10 @@ def main():
 
     if DEMO:
         (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    else:
+        n = ecrire_sitemap()
+        if n:
+            print(f"Plan du site : {n} adresses dans sitemap.xml")
     print(f"{len(formations)} formations · {len(champs)} champs · {len(etabs)} établissements · {len(metiers)} métiers")
     print(f"Site écrit dans {DIST}")
 
