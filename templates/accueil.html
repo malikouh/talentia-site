@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block titre %}TALENTIA · Formations en intra pour le social et le médico-social{% endblock %}
+{% block titre %}TALENTIA · Formations pour les équipes du social et du médico-social{% endblock %}
 {% block tete %}<link rel="stylesheet" href="{{ racine }}css/accueil.css">{% endblock %}
 {% block contenu %}
 
@@ -7,22 +7,13 @@
   <div class="conteneur ouverture-texte">
     <p class="surtitre">Organisme de formation certifié Qualiopi</p>
     <h1>Former les équipes du social et du <span class="accent">médico-social</span></h1>
-    <p class="chapo">Des formations en intra, dans vos locaux, pour les équipes et l'encadrement des établissements et services sociaux et médico-sociaux.</p>
+    <p class="chapo">Des formations pour les équipes et l'encadrement des établissements et services sociaux et médico-sociaux, ajustées à vos situations et animées le plus souvent dans vos locaux.</p>
     <form class="recherche-accueil" role="search" action="{{ lien('/catalogue/') }}" method="get">
       <label class="sr" for="q-accueil">Rechercher une formation</label>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q-accueil" name="q" type="search" placeholder="Autisme, écrits professionnels, MECS, surveillant de nuit…" autocomplete="off">
       <button class="btn btn-plein" type="submit">Rechercher</button>
     </form>
-  </div>
-
-  <div class="conteneur">
-    <div class="ouverture-photo">
-      <picture>
-        <source type="image/webp" srcset="{{ racine }}img/accueil-salle-1000.webp 1000w, {{ racine }}img/accueil-salle.webp 2000w" sizes="(max-width: 1240px) 100vw, 1240px">
-        <img class="photo" src="{{ racine }}img/accueil-salle.jpg" alt="Salle de réunion lumineuse préparée avant une session : chaises autour d'une table, carnets, plantes vertes" width="2000" height="1003" fetchpriority="high">
-      </picture>
-    </div>
   </div>
 
   <div class="conteneur">

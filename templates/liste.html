@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_cartes.html" import liste_formations, sur_mesure %}
 {% block titre %}{% if page.type == "metier" %}Formations pour le métier {{ page.titre }}{% elif page.type == "etab" %}Formations {{ page.titre }} ({{ page.surtitre }}){% else %}Formations {{ page.titre }}{% endif %} · TALENTIA{% endblock %}
-{% block description %}Formations en intra pour {{ page.nom or page.titre }} : {{ page.formations | length }} formations pour les équipes et l'encadrement.{% endblock %}
+{% block description %}Formations pour {{ page.nom or page.titre }} : {{ page.formations | length }} formations pour les équipes et l'encadrement.{% endblock %}
 {% block tete %}<link rel="stylesheet" href="{{ racine }}css/pages.css">{% endblock %}
 {% block contenu %}
 {% set equipes = page.formations | selectattr("niveau", "equalto", "Équipes") | list %}
