@@ -47,15 +47,9 @@
 
 .ouverture{margin-bottom:24px}
 .bande{padding:104px 0}
-.bande-verte{background:var(--vert);color:#D9E7DB}
-.bande-verte h2{color:#fff}
-.bande-verte .tete-section p{color:#CFE0D2}
-.bande-verte .lien-fleche{color:#fff}
-.bande-verte .lien-fleche:hover{color:#F0D3AC}
-.bande-verte .champs,.bande-verte .champs a{border-color:rgba(255,255,255,.22)}
-.bande-verte .champs a{color:#fff}
-.bande-verte .champs a:hover{color:#F0D3AC}
-.bande-verte .champs .nb{color:#C3D7C7}
+.bande-verte{background:var(--vert-voile)}
+.bande-verte h2{color:var(--vert)}
+.bande-verte .lien-fleche{color:var(--vert)}
 .bande-verte .carte{background:#fff}
 .bande-verte .carte:hover{background:#F3F7F3}
 .tete-section{margin-bottom:36px}
@@ -84,16 +78,16 @@
 .carte p{margin:0;font-size:16px}
 .carte .public{margin-top:auto;padding-top:8px;font-size:14px;color:var(--gris)}
 
-.facon{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;padding:72px;border-radius:32px;background:var(--vert);color:#E6EFE7}
-.facon h2{color:#fff;font-size:clamp(28px,3vw,38px)}
-.facon-intro p{margin:18px 0 30px;color:#D5E3D7}
-.facon .btn-contour{background:transparent;border-color:#fff;color:#fff}
-.facon .btn-contour:hover{background:rgba(255,255,255,.1)}
+.facon{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;padding:72px;border-radius:32px;background:var(--vert-voile)}
+.facon h2{color:var(--vert);font-size:clamp(28px,3vw,38px)}
+.facon-intro p{margin:18px 0 30px}
+.facon .btn-contour{background:transparent;border-color:var(--vert);color:var(--vert)}
+.facon .btn-contour:hover{background:var(--vert-pale)}
 .facon-points{list-style:none;margin:0;padding:0;display:grid;gap:30px}
 .facon-points li{display:flex;gap:22px}
-.facon-points .num{font-family:var(--titre);font-weight:600;color:#F0D3AC;font-size:15px;padding-top:3px}
-.facon-points h3{color:#fff;font-size:19px;font-weight:500}
-.facon-points p{margin:6px 0 0;color:#D5E3D7;font-size:16px}
+.facon-points .num{font-family:var(--titre);font-weight:600;color:var(--ocre-texte);font-size:15px;padding-top:3px}
+.facon-points h3{color:var(--vert);font-size:19px;font-weight:500}
+.facon-points p{margin:6px 0 0;color:var(--gris);font-size:16px}
 
 @media (hover:none){.panneau{display:none}}
 @media (prefers-reduced-motion:reduce){.disque,.disque li a,.entree{transition:none}}
