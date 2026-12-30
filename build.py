@@ -30,7 +30,7 @@ SITE = {
     "siren": "941 863 169",
     "nda": "11770962877",
     "certificat": "certificat AFNOR Certification n° 2026/117251.1, valable jusqu'au 11 mars 2029",
-    "mention_qualiopi": "La certification qualité a été délivrée au titre de la ou des catégories d'actions suivantes : actions de formation",
+    "mention_qualiopi": "La certification qualité a été délivrée au titre de la catégorie d'actions suivante : actions de formation",
 }
 
 
